@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8312
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.railsignalcrewcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8312")
+  (:iri-base "https://itonami.cloud/ns/rail-signal-crew-coordination#")
+
+  (class :rail-signal-crew-coordination/ServiceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:rail-signal-crew-coordination/DomainGovernedArtifact])
+    (:primary-key :rail-signal-crew-coordination/entityId)
+    (:required [:rail-signal-crew-coordination/entityId :rail-signal-crew-coordination/shiftDate :rail-signal-crew-coordination/tripSegment :rail-signal-crew-coordination/brakeCheckResult :rail-signal-crew-coordination/signalObservationCount :rail-signal-crew-coordination/switchLogEntryCount :rail-signal-crew-coordination/isVerified])
+    (:invariant "For all AuditLedgerEntry where wasBlocked is true, the associated actionType must not contain any of the forbidden finalization keywords.")
+    (:meaning "Enforces that no action proposal describing switch-throw, signal-clearance or track-routing finalization can ever be approved, regardless of"))
+
+  (class :rail-signal-crew-coordination/CrewRoster
+    (:extends [:kotoba/Resource])
+    (:implements [:rail-signal-crew-coordination/DomainGovernedArtifact])
+    (:primary-key :rail-signal-crew-coordination/entityId)
+    (:required [:rail-signal-crew-coordination/entityId :rail-signal-crew-coordination/rosterPeriodStart :rail-signal-crew-coordination/rosterPeriodEnd :rail-signal-crew-coordination/assignedOperatorCount :rail-signal-crew-coordination/isPublished :rail-signal-crew-coordination/coverageRatio])
+    (:invariant "For all CrewRoster where isPublished is true, coverageRatio must be greater than or equal to 1.0.")
+    (:meaning "Ensures that every published CrewRoster meets minimum coverage requirements before being made available to operators."))
+
+  (class :rail-signal-crew-coordination/MaintenanceOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:rail-signal-crew-coordination/DomainGovernedArtifact])
+    (:primary-key :rail-signal-crew-coordination/entityId)
+    (:required [:rail-signal-crew-coordination/entityId :rail-signal-crew-coordination/equipmentCategory :rail-signal-crew-coordination/priorityLevel :rail-signal-crew-coordination/draftedAt :rail-signal-crew-coordination/isApproved :rail-signal-crew-coordination/estimatedDurationMinutes])
+    (:invariant "For all ServiceRecord where isVerified is true, shiftDate, tripSegment, brakeCheckResult, signalObservationCount and switchLogEntryCount mus")
+    (:meaning "Guarantees that once a ServiceRecord is governor-verified, its core operational fields cannot be modified."))
+
+  (class :rail-signal-crew-coordination/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:rail-signal-crew-coordination/DomainGovernedArtifact])
+    (:primary-key :rail-signal-crew-coordination/entityId)
+    (:required [:rail-signal-crew-coordination/entityId :rail-signal-crew-coordination/policyVersion :rail-signal-crew-coordination/hardBlockRules :rail-signal-crew-coordination/opAllowlistEntries :rail-signal-crew-coordination/isActive :rail-signal-crew-coordination/lastUpdated])
+    (:invariant "For all pairs of GovernorPolicy entries, if one has isActive true, no other entry with a higher policyVersion may also have isActive true.")
+    (:meaning "Ensures that GovernorPolicy versions are strictly monotonically increasing and that only one version is active at any time."))
+
+  (class :rail-signal-crew-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:rail-signal-crew-coordination/DomainGovernedArtifact])
+    (:primary-key :rail-signal-crew-coordination/entityId)
+    (:required [:rail-signal-crew-coordination/entityId :rail-signal-crew-coordination/actionType :rail-signal-crew-coordination/actorIdentity :rail-signal-crew-coordination/occurredAt :rail-signal-crew-coordination/wasBlocked :rail-signal-crew-coordination/governorDecisionHash])
+    (:invariant "For all OperatorCredential where isEligibleForScheduling is true, certificationLevel must be greater than or equal to 2 and certifiedAt must")
+    (:meaning "Maintains consistency between operator certification status and scheduling eligibility across roster assignments."))
+
+  (class :rail-signal-crew-coordination/OperatorCredential
+    (:extends [:kotoba/Resource])
+    (:implements [:rail-signal-crew-coordination/DomainGovernedArtifact])
+    (:primary-key :rail-signal-crew-coordination/entityId)
+    (:required [:rail-signal-crew-coordination/entityId :rail-signal-crew-coordination/operatorName :rail-signal-crew-coordination/certificationLevel :rail-signal-crew-coordination/certifiedAt :rail-signal-crew-coordination/isEligibleForScheduling :rail-signal-crew-coordination/iscoCode])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A credential record for a railway brake, signal and switch operator, tracking certification status and scheduling eligibility."))
+
+  (relation :rail-signal-crew-coordination/serviceRecordBelongsToRoster
+    (:from :rail-signal-crew-coordination/ServiceRecord)
+    (:to :rail-signal-crew-coordination/CrewRoster)
+    (:foreign-key :rail-signal-crew-coordination/entityId))
+
+  (relation :rail-signal-crew-coordination/maintenanceOrderAssignedToRoster
+    (:from :rail-signal-crew-coordination/MaintenanceOrder)
+    (:to :rail-signal-crew-coordination/CrewRoster)
+    (:foreign-key :rail-signal-crew-coordination/entityId))
+
+  (relation :rail-signal-crew-coordination/auditEntryGovernsPolicy
+    (:from :rail-signal-crew-coordination/AuditLedgerEntry)
+    (:to :rail-signal-crew-coordination/GovernorPolicy)
+    (:foreign-key :rail-signal-crew-coordination/entityId))
+
+  (relation :rail-signal-crew-coordination/operatorCredentialAssignedToRoster
+    (:from :rail-signal-crew-coordination/OperatorCredential)
+    (:to :rail-signal-crew-coordination/CrewRoster)
+    (:foreign-key :rail-signal-crew-coordination/entityId))
+
+  (relation :rail-signal-crew-coordination/serviceRecordLinkedToMaintenanceOrder
+    (:from :rail-signal-crew-coordination/ServiceRecord)
+    (:to :rail-signal-crew-coordination/MaintenanceOrder)
+    (:foreign-key :rail-signal-crew-coordination/entityId))
+
+  (action :rail-signal-crew-coordination/draft-maintenance-order
+    (:target :rail-signal-crew-coordination/MaintenanceOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new maintenance order draft for railway brake, signal or switch equipment based on service record findings."))
+
+  (action :rail-signal-crew-coordination/publish-crew-roster
+    (:target :rail-signal-crew-coordination/CrewRoster)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a crew roster to the scheduling system after governor approval, making shift assignments visible to operators."))
+
+  (action :rail-signal-crew-coordination/verify-service-record
+    (:target :rail-signal-crew-coordination/ServiceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a service record as governor-verified after cross-checking against the audit ledger and policy constraints."))
+
+  (action :rail-signal-crew-coordination/block-governor-proposal
+    (:target :rail-signal-crew-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a permanent governor block on a proposal whose action text describes switch-throw, signal-clearance or track-routing finalization."))
+
+  (action :rail-signal-crew-coordination/update-operator-eligibility
+    (:target :rail-signal-crew-coordination/OperatorCredential)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates whether an operator is eligible for scheduling based on certification status and roster requirements."))
+
+)

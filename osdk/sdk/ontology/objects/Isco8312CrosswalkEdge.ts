@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceRecord } from './ServiceRecord.js';
-import type { MaintenanceOrder } from './MaintenanceOrder.js';
-import type { OperatorCredential } from './OperatorCredential.js';
+import type { Isco8312ConceptNode } from './Isco8312ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CrewRoster {
+export namespace Isco8312CrosswalkEdge {
   export type PropertyKeys =
-    | 'assignedOperatorCount'
-    | 'coverageRatio'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'rosterPeriodEnd'
-    | 'rosterPeriodStart'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly maintenanceOrders: $SingleLinkAccessor<MaintenanceOrder>;
-    readonly operatorCredentials: $SingleLinkAccessor<OperatorCredential>;
-    readonly serviceRecords: $SingleLinkAccessor<ServiceRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8312ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedOperatorCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedOperatorCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoverageRatio'
+     *   display name: 'ConceptNodeId'
      */
-    readonly coverageRatio: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,15 +58,15 @@ export namespace CrewRoster {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +82,33 @@ export namespace CrewRoster {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'MappingRelation'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RosterPeriodEnd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rosterPeriodEnd: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RosterPeriodStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rosterPeriodStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace CrewRoster {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CrewRoster, CrewRoster.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8312CrosswalkEdge, Isco8312CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewRoster.Props = keyof CrewRoster.Props,
-  > = $Osdk.Instance<CrewRoster, OPTIONS, K>;
+    K extends keyof Isco8312CrosswalkEdge.Props = keyof Isco8312CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8312CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewRoster.Props = keyof CrewRoster.Props,
+    K extends keyof Isco8312CrosswalkEdge.Props = keyof Isco8312CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CrewRoster extends $ObjectTypeDefinition {
+export interface Isco8312CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CrewRoster';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8312CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CrewRoster.ObjectSet;
-    props: CrewRoster.Props;
-    linksType: CrewRoster.Links;
-    strictProps: CrewRoster.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CrewRoster';
-    description: 'A scheduling roster that assigns operators to shifts and tracks availability for railway brake, signal and switch operator duties.';
-    displayName: 'Crew Roster';
+    objectSet: Isco8312CrosswalkEdge.ObjectSet;
+    props: Isco8312CrosswalkEdge.Props;
+    linksType: Isco8312CrosswalkEdge.Links;
+    strictProps: Isco8312CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8312CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8312 concepts to external registries.';
+    displayName: 'ISCO-8312 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,32 +160,30 @@ export interface CrewRoster extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintenanceOrders: $ObjectMetadata.Link<MaintenanceOrder, false>;
-      operatorCredentials: $ObjectMetadata.Link<OperatorCredential, false>;
-      serviceRecords: $ObjectMetadata.Link<ServiceRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco8312ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedOperatorCount'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedOperatorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoverageRatio'
+       *   display name: 'ConceptNodeId'
        */
-      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +193,15 @@ export interface CrewRoster extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +217,33 @@ export interface CrewRoster extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'MappingRelation'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RosterPeriodEnd'
+       *   display name: 'OntologyVerificationState'
        */
-      rosterPeriodEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RosterPeriodStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      rosterPeriodStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface CrewRoster extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CrewRoster';
+    rid: 'ri.Isco8312CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CrewRoster = {
+export const Isco8312CrosswalkEdge = {
   type: 'object',
-  apiName: 'CrewRoster',
+  apiName: 'Isco8312CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CrewRoster',
+    rid: 'ri.Isco8312CrosswalkEdge',
   },
-} satisfies CrewRoster & { internalDoNotUseMetadata: { rid: string } } as CrewRoster;
+} satisfies Isco8312CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8312CrosswalkEdge;

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrewRoster } from './CrewRoster.js';
-import type { MaintenanceOrder } from './MaintenanceOrder.js';
+import type { Isco8312SchemeEntry } from './Isco8312SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceRecord {
+export namespace Isco8312Receipt {
   export type PropertyKeys =
-    | 'brakeCheckResult'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'shiftDate'
-    | 'signalObservationCount'
-    | 'switchLogEntryCount'
-    | 'tripSegment'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly maintenanceOrder: MaintenanceOrder.ObjectSet;
-    readonly rosterRecord: CrewRoster.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8312SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BrakeCheckResult'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly brakeCheckResult: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace ServiceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +70,39 @@ export namespace ServiceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftDate'
+     *   display name: 'ReceiptId'
      */
-    readonly shiftDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SignalObservationCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signalObservationCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SwitchLogEntryCount'
+     *   display name: 'RootCid'
      */
-    readonly switchLogEntryCount: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TripSegment'
+     *   display name: 'SchemeEntryId'
      */
-    readonly tripSegment: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace ServiceRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceRecord, ServiceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8312Receipt, Isco8312Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceRecord.Props = keyof ServiceRecord.Props,
-  > = $Osdk.Instance<ServiceRecord, OPTIONS, K>;
+    K extends keyof Isco8312Receipt.Props = keyof Isco8312Receipt.Props,
+  > = $Osdk.Instance<Isco8312Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceRecord.Props = keyof ServiceRecord.Props,
+    K extends keyof Isco8312Receipt.Props = keyof Isco8312Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceRecord extends $ObjectTypeDefinition {
+export interface Isco8312Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8312Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceRecord.ObjectSet;
-    props: ServiceRecord.Props;
-    linksType: ServiceRecord.Links;
-    strictProps: ServiceRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ServiceRecord';
-    description: 'A logged operational service record produced by the scheduling robot for a given shift or trip segment.';
-    displayName: 'Service Record';
+    objectSet: Isco8312Receipt.ObjectSet;
+    props: Isco8312Receipt.Props;
+    linksType: Isco8312Receipt.Links;
+    strictProps: Isco8312Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8312Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8312.';
+    displayName: 'ISCO-8312 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface ServiceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintenanceOrder: $ObjectMetadata.Link<MaintenanceOrder, true>;
-      rosterRecord: $ObjectMetadata.Link<CrewRoster, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco8312SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BrakeCheckResult'
+       *   display name: 'CanonicalTargetId'
        */
-      brakeCheckResult: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +193,6 @@ export interface ServiceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +205,39 @@ export interface ServiceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftDate'
+       *   display name: 'ReceiptId'
        */
-      shiftDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalObservationCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      signalObservationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SwitchLogEntryCount'
+       *   display name: 'RootCid'
        */
-      switchLogEntryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TripSegment'
+       *   display name: 'SchemeEntryId'
        */
-      tripSegment: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface ServiceRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceRecord';
+    rid: 'ri.Isco8312Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceRecord = {
+export const Isco8312Receipt = {
   type: 'object',
-  apiName: 'ServiceRecord',
+  apiName: 'Isco8312Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceRecord',
+    rid: 'ri.Isco8312Receipt',
   },
-} satisfies ServiceRecord & { internalDoNotUseMetadata: { rid: string } } as ServiceRecord;
+} satisfies Isco8312Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8312Receipt;

@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/rail-signal-crew-coordination-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/isco-8312-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-831-v1';
 /**
